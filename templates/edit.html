@@ -1,0 +1,28 @@
+<form action="/update/{{ diary.id }}" method="POST">
+    <div class="form-group">
+        <label>タイトル</label>
+        <input type="text" name="title" required value="{{ diary.title }}">
+    </div>
+
+    <!-- ここから追加：カテゴリ選択 -->
+    <div class="form-group">
+        <label>カテゴリ</label>
+        <select name="category_id" class="category-select">
+            <option value="">カテゴリなし</option>
+            {% for category in categories %}
+                <option value="{{ category.id }}" {% if diary.category_id == category.id %}selected{% endif %}>
+                    {{ category.name }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+    <!-- ここまで追加 -->
+
+    <div class="form-group">
+        <label>本文</label>
+        <textarea name="content" rows="15" required>{{ diary.content }}</textarea>
+    </div>
+
+    <button type="submit" class="submit-button">更新する</button>
+</form>
+

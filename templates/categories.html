@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>カテゴリ管理 - 私の日記</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header>
+    <h1>📁 カテゴリ管理</h1>
+    <a href="/" class="back-link">一覧に戻る</a>
+</header>
+
+<div class="container">
+
+    <!-- カテゴリ追加フォーム -->
+    <div class="diary-form">
+        <h2>新しいカテゴリを追加</h2>
+        <form action="/categories/add" method="POST">
+            <div class="form-group">
+                <label for="name">カテゴリ名</label>
+                <input type="text" id="name" name="name" required placeholder="例：趣味">
+            </div>
+            <button type="submit" class="submit-button">追加する</button>
+        </form>
+    </div>
+
+    <!-- カテゴリ一覧 -->
+    <div class="diaries-list">
+        <h2>登録済みカテゴリ</h2>
+
+        {% if categories is defined and categories|length > 0 %}
+            <div class="category-list">
+                {% for category in categories %}
+                    <div class="category-item">
+                        <span class="category-name">{{ category.name }}</span>
+                        <a href="/categories/delete/{{ category.id }}"
+                           class="delete-button-small"
+                           onclick='return confirm("このカテゴリを削除すると、関連する日記のカテゴリは「なし」になります。よろしいですか？")'>
+                            削除
+                        </a>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="no-diary">
+                <p>カテゴリが登録されていません</p>
+            </div>
+        {% endif %}
+    </div>
+
+</div>
+</body>
+</html>
